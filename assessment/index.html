@@ -151,7 +151,8 @@ button{font:inherit;color:inherit}
 .field input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-dim)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .err{color:var(--acc);font-size:15px;min-height:1em;margin:0}
-.cta[disabled]{opacity:.6;pointer-events:none}
+#gerr,#gsubmit{scroll-margin:16px}
+.cta[aria-disabled="true"]{opacity:.6;pointer-events:none}
 .note{border-left:3px solid var(--acc);padding:4px 0 4px 14px;font-size:16px}
 .contact{display:grid;gap:12px}
 .email{font-family:var(--mono);font-size:14px;color:var(--bone);user-select:all;word-break:break-all}
@@ -212,9 +213,10 @@ button{font:inherit;color:inherit}
         <div class="field"><label for="g-name">Your name</label><input id="g-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
         <div class="field"><label for="g-biz">Business name (optional)</label><input id="g-biz" name="business" autocomplete="organization"></div>
-        <div class="hp" aria-hidden="true"><label for="g-web">Website</label><input id="g-web" name="website" tabindex="-1" autocomplete="off"></div>
-        <p class="err" id="gerr" role="alert"></p>
-        <button class="cta" id="gsubmit" type="submit">Show my result <span aria-hidden="true">&rarr;</span></button>
+        <div class="hp" aria-hidden="true"><label for="g-web">Leave blank</label><input id="g-web" name="ot_leave_blank" tabindex="-1" autocomplete="off" data-1p-ignore data-bwignore data-lpignore="true"></div>
+        <p class="err" id="gerr" role="alert" tabindex="-1"></p>
+        <p class="hp" id="gstat" role="status"></p>
+        <button class="cta" id="gsubmit" type="submit" aria-describedby="gerr">Show my result <span aria-hidden="true">&rarr;</span></button>
       </div>
     </form>
   </section>
@@ -370,12 +372,20 @@ function answerLog(){
     return {q:text,a:a};
   });
 }
+// One id per distinct submission: a retry of the same answers reuses it, so the server can refuse a second copy.
+var busy=false, sentKey="", sentId="", refused="";
+function newId(){
+  var h=[].map.call(crypto.getRandomValues(new Uint8Array(16)),function(x,n){if(n===6)x=x&15|64;if(n===8)x=x&63|128;return ("0"+x.toString(16)).slice(-2)}).join("");
+  return h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5");
+}
+$("gform").addEventListener("input",function(){$("gsubmit").hidden=false});
 $("gform").addEventListener("submit",function(e){
   e.preventDefault();
+  if(busy)return;
   var name=$("g-name").value.trim(), email=$("g-email").value.trim(), err=$("gerr");
   if(!name){err.textContent="Add your name so we know who we are talking to.";$("g-name").focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent="That email does not look right. Check it and try again.";$("g-email").focus();return}
-  err.textContent=""; var btn=$("gsubmit"); btn.disabled=true; btn.firstChild.nodeValue="Building your result ";
+  var btn=$("gsubmit"), stat=$("gstat");
   var li=levelIndex(), layers={};
   LAYERS.forEach(function(l){layers[l.n]=WORDS[layerScore(l.k)]});
   var payload={name:name,email:email,business:$("g-biz").value.trim(),website:$("g-web").value,
@@ -383,14 +393,33 @@ $("gform").addEventListener("submit",function(e){
     depth:ans.deep==null?null:ans.deep,
     budget_build:Q[9].o[ans.budget_n==null?4:ans.budget_n][0],budget_monthly:Q[10].o[ans.monthly_n==null?4:ans.monthly_n][0],
     source_url:location.href};
-  var done=false, go2=function(meta){if(done)return;done=true;finish({name:name,email:email,id:meta&&meta.id})};
-  setTimeout(function(){go2(null)},8000);
-  try{
-    fetch(SUBMIT_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
-      .then(function(r){return r.json().catch(function(){return {}})})
-      .then(function(j){go2(j&&j.ok?j:null)})
-      .catch(function(){go2(null)});
-  }catch(x){go2(null)}
+  var key=JSON.stringify(payload);
+  if(key===refused)return;
+  if(key!==sentKey){sentKey=key;sentId=newId()}
+  payload.submission_id=sentId;
+  busy=true; err.textContent=""; btn.hidden=false; btn.setAttribute("aria-disabled","true"); btn.firstChild.nodeValue="Building your result "; btn.focus();
+  var done=false, ctl=new AbortController();
+  var slow=setTimeout(function(){btn.firstChild.nodeValue="Still saving ";stat.textContent="Still saving. Keep this page open."},8000);
+  var stop=setTimeout(function(){fail();ctl.abort()},30000);
+  function settle(){if(done)return false;done=true;busy=false;clearTimeout(slow);clearTimeout(stop);stat.textContent="";btn.removeAttribute("aria-disabled");return true}
+  function fail(){
+    if(!settle())return;
+    btn.firstChild.nodeValue="Try again ";
+    err.textContent="We could not confirm that your answers were saved. They are still here on this page. Try again, or write to "+EMAIL+" if it keeps happening.";
+    err.scrollIntoView({block:"nearest"}); btn.scrollIntoView({block:"nearest"});
+  }
+  // The server refused on purpose: say what it said. Sending the same thing again cannot help, so the button returns once a field changes.
+  function refuse(text){
+    if(!settle())return;
+    refused=key; err.textContent=text; btn.firstChild.nodeValue="Show my result "; err.focus(); btn.hidden=true;
+  }
+  fetch(SUBMIT_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctl.signal})
+    .then(function(r){return r.json().then(function(j){
+      if(r.status===429&&j&&typeof j.error==="string"&&j.error){refuse(j.error);return}
+      if(!(r.ok&&j&&j.ok&&j.id)){fail();return}
+      if(settle()){sentKey="";finish({name:name,email:email,id:j.id,noCopy:j.copy_sent===false})}
+    })})
+    .catch(fail);
 });
 
 function finish(meta){
@@ -399,6 +428,7 @@ function finish(meta){
   count.textContent="Complete"; i=Q.length; paintRail();
   [].forEach.call(rail.children,function(s){s.className="seg done"});
   var h='<div class="level"><div class="mono">Your twin</div><div class="big">'+lv.n+'</div><div class="sub"><b>'+lv.sub+'</b> '+lv.d+'</div></div>';
+  if(meta.noCopy)h+='<p class="note" id="nocopy" style="margin:0">Your result is saved, but the email with your copy did not go out. Write to <span class="email">'+EMAIL+'</span> if you want one.</p>';
   h+='<div class="ladder" aria-hidden="true">'+LEVELS.map(function(x,n){return '<div class="rung'+(n===li?" me":"")+'"><span class="mono">'+x.n+'</span><span class="fill"><i data-w="'+(n<=li?100:0)+'"></i></span></div>'}).join("")+'</div>';
   h+='<div class="card"><div class="mono">What it would learn from you</div>'+LAYERS.map(function(l){var v=layerScore(l.k);
       return '<div class="layer"><div class="lrow"><b>'+l.n+'</b><span class="mono">'+WORDS[v]+'</span></div><div class="cells" data-v="'+v+'"><span class="cell"><i></i></span><span class="cell"><i></i></span><span class="cell"><i></i></span></div></div>'}).join("")+'</div>';
@@ -417,7 +447,7 @@ function finish(meta){
       [].forEach.call(c.children,function(cell,k){if(k<v)setTimeout(function(){cell.classList.add("f")},r*120+k*110)})});
     result.querySelectorAll(".asks li").forEach(function(x,k){setTimeout(function(){x.classList.add("in")},900+k*220)});
   },250);
-  $("redo").onclick=function(){ans={};i=0;result.hidden=true;gate.hidden=true;$("gform").reset();var gb=$("gsubmit");gb.disabled=false;gb.firstChild.nodeValue="Show my result ";intro.hidden=false;count.textContent="11 questions";paintMap();[].forEach.call(rail.children,function(s){s.className="seg"});window.scrollTo({top:0})};
+  $("redo").onclick=function(){ans={};i=0;result.hidden=true;gate.hidden=true;$("gform").reset();var gb=$("gsubmit");gb.firstChild.nodeValue="Show my result ";intro.hidden=false;count.textContent="11 questions";paintMap();[].forEach.call(rail.children,function(s){s.className="seg"});window.scrollTo({top:0})};
 }
 
 $("start").onclick=function(){intro.hidden=true;quiz.hidden=false;go(0)};
