@@ -39,7 +39,7 @@ fits.table=()=>{const W=T.clientWidth,H=T.clientHeight,S=sets[W/H<1.050?'tall':'
   slip.style.left=(S===sets.tall?W/2:ox+(m[0]+m[2]*.42)*k)+'px';G.sy=Math.max(12,oy+(m[1]+m[3])*k+10);$('#here').style.opacity=on.length?0:.9};
 const tell=(t,p,m)=>{const k=$('#more');k.hidden=!m;if(m){k.textContent=m[0];k.onclick=()=>go(m[1])}slip.children[0].textContent=t;slip.children[1].textContent=p;slip.style.top='0px';const room=T.clientHeight-$('#note').offsetHeight-24-slip.offsetHeight;slip.style.top=Math.max(8,Math.min(G.sy,room))+'px';slip.classList.add('on')};
 const write=()=>{const s=on.map(i=>things.find(o=>o.id===i).say),L=s.length<2?s[0]||'':s.slice(0,-1).join(', ')+' and '+s.at(-1);
-  $('#msg').textContent=s.length?`Hi Jes, ${L}.`:'Hi Jes,';$('#sm').textContent=s.length?'Tap anything on the linen to hear its story again.':'Your note writes itself as you go.';$('#send').disabled=!s.length};
+  $('#msg').textContent=s.length?`Hi Jes, ${L}.`:'Hi Jes,';$('#sm').textContent=s.length?'Tap anything on the linen to hear its story again.':'Your note writes itself as you go.';$('#send').disabled=!s.length;$('#note').classList.toggle('long',s.length>1)};
 const put=o=>{if(!on.includes(o.id))on.push(o.id);write();fits.table();tell(o.t,o.p,o.m)};
 for(const o of things){const e=$('#o-'+o.id);let d=null;
   e.onpointerdown=v=>{e.setPointerCapture(v.pointerId);const b=T.getBoundingClientRect(),q=e.getBoundingClientRect();d={x:v.clientX,y:v.clientY,cx:q.left-b.left+q.width/2,cy:q.top-b.top+q.height/2,m:0};slip.classList.remove('on')};
