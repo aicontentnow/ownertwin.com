@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Flow Studio: The Hundred</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:title" content="Flow Studio: The Hundred"><meta property="og:description" content="An idea for Flow’s first birthday."><meta property="og:type" content="website"><meta property="og:url" content="https://ownertwin.com/amanda/"><meta property="og:image" content="https://ownertwin.com/amanda/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Playfair;src:url(playfair.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:InterF;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root,:root[data-theme]{color-scheme:light;--p:#faf9f5;--k:#1a1a1a;--s:#7e9284;--d:#4d6053;--g:#d4af37;--m:#5d5954;--l:#ddd6ca}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--p);color:var(--k);font:17px/1.6 InterF,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,dl,dd{margin:0}h1,h2,h3,.say{font-family:Playfair,Georgia,serif;font-weight:400;line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:25px}i{color:var(--d)}p{max-width:58ch}
+section,header{padding:clamp(40px,6vw,84px) max(18px,calc(50vw - 560px))}header{padding-top:22px}
+img,video{display:block;width:100%;height:auto}a{color:inherit;text-underline-offset:4px}
+button{font:500 16px InterF,sans-serif;min-height:48px;padding:0 22px;border:1px solid var(--k);background:none;color:var(--k);cursor:pointer}
+button.k,button[aria-pressed=true]{background:var(--k);color:var(--p)}:focus-visible{outline:3px solid var(--d);outline-offset:3px}
+.lg{font:400 26px Playfair,serif;margin-bottom:clamp(24px,4vw,44px)}header h1+p{margin:14px 0 24px;font-size:19px}
+video{background:var(--p);border:1px solid var(--l)}video.w{aspect-ratio:16/9}video.v{aspect-ratio:9/16;max-height:88vh;width:auto;max-width:100%;margin:auto}
+.r{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.r span{color:var(--m)}
+#try{background:#fff}#try>p{margin:12px 0 22px}
+#w100{position:relative;max-width:680px;margin:auto;aspect-ratio:1400/780;overflow:hidden;filter:grayscale(var(--q,1))}#w100 img{position:absolute;inset:0;height:100%}
+#gold{opacity:var(--o,0)}#arm{inset:auto!important;left:34.143%!important;top:68.718%!important;width:35.857%!important;height:12.821%!important;transform-origin:0 54%;transform:rotate(var(--a,0deg))}
+#br{font-size:clamp(28px,4.6vw,46px);text-align:center;min-height:1.3em;margin-top:6px;max-width:none}
+#tk{display:grid;grid-template-columns:repeat(50,1fr);gap:4px 2px;margin:16px auto 20px;max-width:760px}#tk b{height:10px;background:#e2dccf}#tk b.on{background:var(--s)}#tk b.g{background:var(--g)}
+#try .r{justify-content:center}#won{display:none;text-align:center;padding:12px 0 22px}#won img{width:170px;margin:0 auto 16px;border-radius:50%;box-shadow:0 0 0 7px var(--p),0 0 0 10px var(--g)}#won p{margin:8px auto 0}
+.done #won{display:block}.done #w100,.done #br{display:none}.sm{font-size:15px;color:var(--m);margin:18px auto 0!important;text-align:center}
+.pl{list-style:none;padding:0;margin:34px 0 0}.pl li{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px 40px;padding:26px 0;border-top:1px solid var(--l)}.pl small{display:block;font:500 15px InterF,sans-serif;color:var(--d);margin-bottom:4px}.pl .t{color:var(--m);font-size:16px}
+.bw{filter:grayscale(1);transition:filter 1.2s}.bw:hover,.bw.on{filter:none}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 56px;align-items:center}.two p{margin-top:12px}
+.y{background:var(--k);color:var(--p)}.y i{color:var(--g)}.y dl{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 56px;margin-top:28px}.y dt{font:400 23px Playfair,serif}.y dd{color:#cfcac1;max-width:44ch}
+#end h2{font-size:clamp(36px,5.4vw,60px)}#end p{margin-top:16px}#end .sm{text-align:left;margin:34px 0 0!important}
+.ml{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:var(--k);color:var(--p);text-decoration:none;font-weight:500;font-size:18px}
+#up{position:fixed;right:14px;bottom:14px;width:48px;padding:0;background:var(--k);color:var(--p);border-color:var(--p);visibility:hidden}
+@media(max-width:760px){.two,.y dl{grid-template-columns:1fr}.pl li{grid-template-columns:1fr}#tk{grid-template-columns:repeat(25,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body id="top">
+<header><p class="lg">Flow <i>Studio</i></p><h1>The day the whole town <i>shows up</i></h1><p>Amanda, this is an idea for Flow’s first birthday. Turn the sound on.</p>
+<video id="f" controls playsinline preload="metadata"></video>
+<div class="r"><button id="bw" aria-pressed="false">Wide</button><button id="bv" aria-pressed="false">Phone</button><span>1 minute 49 seconds</span></div></header>
+
+<section id="try"><h2>Try <i>the Hundred</i></h2><p>The easy version, no machine. Curl your head and shoulders up, reach your arms long, and pump them with hers. Breathe in for five, out for five.</p>
+<div id="w100"><img src="h-plain.jpg" alt="A painted woman on a mat doing the easy version of the Hundred: knees bent, feet down, head and shoulders curled up, arms long"><img id="gold" src="h-gold.jpg" alt=""><img id="arm" src="h-arm.png" alt=""></div>
+<p id="br" class="say">Ready when you are</p>
+<div id="won"><img src="icon.jpg" alt="A button with the Flow Studio logo"><h3>You showed up. Shaky counts.</h3><p>That’s the whole idea, a hundred seconds long. Now picture ninety-nine other people doing it beside you.</p></div>
+<div id="tk" aria-hidden="true"></div>
+<div class="r"><button class="k" id="go">Start</button><button id="rs">Start over</button><button id="so" aria-pressed="false">Soft beat</button></div>
+<p class="sm">Keep your knees bent and feet down. Rest your head if your neck gets tired, and stop if anything hurts.</p></section>
+
+<section><h2>How it gets <i>bigger</i></h2><p style="margin-top:12px">The studio stays small enough to know everyone’s name. The Hundred is the part that grows.</p>
+<ol class="pl"><li><h3><small>Now</small>The room</h3><p>End one class a week with the Hundred. Start with the people who already love it, and see who asks to bring someone.</p><p class="t">Your time: a few minutes inside a class you already teach.</p></li>
+<li><h3><small>June</small>The town</h3><p>Flow turns one on June 6. A hundred people in Spirit Square, first timers beside your regulars, and a button for everyone who finishes.</p><p class="t">Your time: you teach. A helper books the square and runs the morning.</p></li>
+<li><h3><small>After</small>The habit</h3><p>One open Hundred a month, for anyone with a button and whoever they bring. It’s an easy first step into Foundations.</p><p class="t">Your time: one short session a month.</p></li>
+<li><h3><small>Later</small>Another town</h3><p>When people somewhere else start asking for their own, that’s where to look next. They pick the place before you commit to anything.</p><p class="t">Your time: none until they ask.</p></li></ol></section>
+
+<section style="background:#f1ede5"><div class="two"><img class="bw" tabindex="0" src="class-action.jpg" alt="A Flow Studio reformer class, arms raised in the straps"><div><h2>Watch <i>one number</i></h2><p>How many new people does each button wearer bring? More than one, and it keeps growing by itself. Less than one, and it needs a new push.</p><p>Nobody can promise which. A few small tries before June would show you.</p></div></div></section>
+
+<section><div class="two"><div><h2>Check before <i>June</i></h2><p>June 6, 2027 is a Sunday, and the farmers market has used Spirit Square on Sundays. Go early, go beside it, or pick the Saturday.</p><p>The square needs booking, and you’d want insurance, waivers and the easy version ready for beginners.</p></div><img src="d-crowd.jpg" alt="A painting of a hundred people doing the Hundred in Spirit Square"></div></section>
+
+<section class="y"><h2>What stays <i>yours</i></h2><dl><div><dt>How it’s taught</dt><dd>The form, the pace, and who gets up front.</dd></div><div><dt>How it looks</dt><dd>Your logo, your photos, your black and white. Nothing here changes them.</dd></div><div><dt>Who it’s for</dt><dd>Progress over perfect, at their own pace. That’s already Flow.</dd></div><div><dt>The last word</dt><dd>Use all of it, one piece, or none.</dd></div></dl></section>
+
+<section id="end"><h2>So, what would you <i>change?</i></h2><p><a class="ml" href="mailto:hello@ownertwin.com?subject=The%20Hundred">hello@ownertwin.com</a></p><p class="sm">This is a concept, not Flow Studio’s website. The painted people are made up. Nothing’s been booked or announced.</p></section>
+<button id="up" aria-label="Back to top">↑</button>
+<script>{
+const $=i=>document.getElementById(i),f=$('f');
+let at=0,pl=false;const set=k=>{if(f.readyState){at=f.currentTime;pl=!f.paused}const t=at,on=pl;f.className=k;f.poster=k+'.jpg';f.innerHTML=k=='w'?'<track kind="captions" srclang="en" label="English" src="captions.vtt" default>':'';f.src=k=='w'?'flow-studio-wide.mp4':'flow-studio-phone.mp4';
+f.onloadedmetadata=()=>{if(t)f.currentTime=t;if(on)f.play().catch(()=>{})};$('bw').setAttribute('aria-pressed',k=='w');$('bv').setAttribute('aria-pressed',k=='v')};
+$('bw').onclick=()=>set('w');$('bv').onclick=()=>set('v');set(innerWidth<700?'v':'w');
+$('tk').innerHTML='<b></b>'.repeat(100);const T=[...$('tk').children],S=$('w100').style,sec=$('try');
+let e=0,l=0,ck=0,run=0,n=0,snd=0,ac=null;
+const beep=()=>{if(!snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime,q=(n-1)%10<5;o.frequency.value=(n-1)%5==0?(q?330:247):196;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.4)};
+const draw=()=>{const p=Math.min(1,e/100);S.setProperty('--q',Math.max(0,1-p*3));S.setProperty('--o',Math.min(1,p*1.5));S.setProperty('--a',(-(.3+4.2*(e?.5-.5*Math.cos(2*Math.PI*e):0))).toFixed(2)+'deg');
+const k=Math.min(100,e?Math.floor(e)+1:0);if(k!=n){n=k;T.forEach((x,i)=>x.className=i<n?(n>40&&i>=n-1||n==100?'g':'on'):'');if(n&&run)beep();$('br').textContent=n?((n-1)%10<5?'Breathe in ':'Breathe out ')+((n-1)%5+1):'Ready when you are'}
+$('go').textContent=run?'Pause':e>=100?'Go again':e?'Keep going':'Start'};
+const tick=t=>{if(!run)return;e+=Math.min(1,(t-l)/1000);l=t;if(e>=100){e=100;run=0;sec.classList.add('done')}draw();requestAnimationFrame(tick)};
+$('go').onclick=()=>{const c=performance.now();if(c-ck<450)return;ck=c;if(run){run=0;return draw()}if(e>=100){e=0;n=-1;sec.classList.remove('done')}f.pause();run=1;l=performance.now();requestAnimationFrame(tick);draw()};
+$('rs').onclick=()=>{run=0;e=0;n=-1;sec.classList.remove('done');draw()};
+$('so').onclick=x=>{snd=!snd;x.target.setAttribute('aria-pressed',!!snd);if(snd){ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}};
+f.onplay=()=>{if(run){run=0;draw()}};draw();
+document.querySelectorAll('.bw').forEach(i=>i.onclick=()=>i.classList.toggle('on'));
+$('up').onclick=()=>scrollTo({top:0});addEventListener('scroll',()=>$('up').style.visibility=scrollY>700&&!(sec.getBoundingClientRect().top<innerHeight&&sec.getBoundingClientRect().bottom>0)?'visible':'hidden',{passive:true});
+window.__t=v=>{e=v;draw()}
+}</script></body></html>
